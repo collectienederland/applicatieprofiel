@@ -425,7 +425,7 @@ De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klas
 <i>Aanbevolen</i><br/> 
 - <b>Beschrijving</b>: de vervaardiger van het object. Dat kan een persoon of organisatie zijn. Zie ook [documentatie van het NDE](https://docs.nde.nl/schema-profile/#CreativeWork-creator).
 - <b>Datatype:</b> [Person](#Person) of [Organization](#Organization).
-- <b>Kardinaliteit:</b> 0..1
+- <b>Kardinaliteit:</b> 0..*
 - <b>Voorbeeld:</b> 
 ```
   "@type": "CreativeWork",
@@ -494,7 +494,7 @@ De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klas
 <i>Optioneel</i>
 - <b> Beschrijving:</b> plaats die inhoudelijk beschreven wordt in het CreativeWork. Zie ook [documentatie van het NDE](https://docs.nde.nl/schema-profile/#CreativeWork-contentLocation).
 - <b>Datatype:</b> [Place](#Place)
-- <b>Kardinaliteit:</b> 0..1
+- <b>Kardinaliteit:</b> 0..*
 
 <hr/>
 
