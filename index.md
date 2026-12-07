@@ -316,7 +316,7 @@ De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klas
   "publisher": "Uitgeverij Noordzon"
 ```
 
-#### [schema:temporal](https://schema.org/temporal)
+#### <span class="afw">[schema:temporal](https://schema.org/temporal)</span>
 <i>Optioneel</i><br/>
 <br/><i>Uitbreiding op het NDE-applicatieprofiel, vanwege collecties diegeen datering hebben, maar uit een bepaalde periode komen zoals archeologische opgravingen.</i><br/>
 - <b>Beschrijving:</b> onzekerheidsaanduiding datering als vrije tekst, zoals Ca., Circa of Ongeveer. 
