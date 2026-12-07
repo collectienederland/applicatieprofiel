@@ -1,5 +1,5 @@
-# CollectieNederland.nl Applicatieprofiel 
-Versie: 1.1 (2026.11)
+# NDE-AP Extensie CollectieNederland.nl
+Versie: 1.1.1 (2026.12)
 
 ## Inleiding
 
@@ -47,18 +47,38 @@ Bij delen van collectiedata aan CollectieNederland.nl wordt gekeken of de minima
 
 In de onderstaande tabel staat een overzicht van de verplichte velden voor publicatie op CollectieNederland.nl.
 
-| *Entiteit* | *Veld* | *Betekenis* | *Verplicht* | *Type* |
+| *Klasse* | *Veld* | *Betekenis* | *Verplicht* | *Type* |
 |----|----|----|----|----|
-| Schema:CreativeWork | Schema:isPartOf | Beschrijft van welke dataset het object deel uitmaakt | Ja | URI |
-| Schema:CreativeWork | schema:sdDatePublished | Datum van publicatie metadata | Ja | date |
-| Schema:CreativeWork | schema:name | Titel | Ja | String |
-| Schema:CreativeWork | schema:additionalType | Soort object | Ja, als er geen titel beschikbaar is| String of URI |
-| Schema:CreativeWork | schema:copyrightNotice | Actuele juridische status |  Alleen Rijksmusea | String |
-| Schema:CreativeWork | schema:creativeWorkStatus| Conditiestatus | Alleen Rijksmusea| String 
+| schema:CreativeWork | schema:isPartOf | Beschrijft van welke dataset het object deel uitmaakt | Ja | URI |
+| schema:CreativeWork | schema:sdDatePublished | Datum van publicatie metadata | Ja | date |
+| schema:CreativeWork | schema:name | Titel | Ja | String |
+| schema:CreativeWork | schema:additionalType | Soort object | Ja, als er geen titel beschikbaar is| String of URI |
+| schema:CreativeWork | schema:copyrightNotice | Actuele juridische status |  Alleen Rijksmusea | String |
+| schema:CreativeWork | schema:creativeWorkStatus | Conditiestatus | Alleen Rijksmusea | String 
 
 ### Thesauri-gebruik
 
 Wanneer er gebruikt gemaakt wordt van thesaurustermen dan worden de volgende thesauri aangenomen, afhankelijk van metadata veld: Art & Architecture Thesaurus (AAT), Cultuurhistorische Thesaurus (CHT), GeoNames en RKDartists. Al deze thesauri zijn te raadplegen via het [Termennetwerk](https://termennetwerk.netwerkdigitaalerfgoed.nl/nl). Bekijk hier een omschrijving van thesaurustermen in het NDE-applicatieprofiel: [NDE-applicatieprofiel](https://docs.nde.nl/schema-profile/#reference-terms).
+
+## Uitbreidingen ten opzichte van het NDE AP
+
+| *Klasse* | *Veld* | *Toelichting* |
+|----|----|----|
+| schema:CreativeWork | schema:name / schema:additionalType | NDE eist altijd een name (1..*). CN.nl versoepelt dit: name mag ontbreken (0..1) mits additionalType is ingevuld. |
+| schema:CreativeWork | schema:isPartOf | Bij NDE voorwaardelijk verplicht (0..*, verplicht als het object in een dataset zit). Bij CN.nl altijd verplicht en enkelvoudig (1..1). |
+| schema:CreativeWork | schema:copyrightNotice schema:creativeWorkStatus | CN.nl maakt copyrightNotice (juridische status) en creativeWorkStatus (fysieke conditie, bijv. "goed") verplicht voor Rijksmusea. NDE kent deze velden niet op CreativeWork. |
+| schema:CreativeWork | NDE staat voor veel eigenschappen meerdere waarden toe (0..*, zoals bij creator, locationCreated, contentLocation en description). CN.nl beperkt deze vrijwel allemaal tot maximaal één waarde (0..1). |
+| schema:CreativeWork | schema:alternateName | originele/toegekende titel |
+| schema:CreativeWork | schema:isPartOf/schema:hasPart | onderdelen van een ensemble|
+| schema:CreativeWork | schema:publisher | voor boeken/artikelen in museumcollecties |
+| schema:CreativeWork | schema:datePublished | voor boeken/artikelen in museumcollecties |
+| schema:CreativeWork | schema:temporal | NDE hanteert strikte ISO 8601-formaten (inclusief negatieve jaren voor v.Chr. en >4 cijfers) en edtf:EDTF voor onzekere/benaderde datums. CN.nl staat voor onzekerheid vrije tekst toe via schema:temporal en beperkt dateCreated tot standaard ISO-datums. |
+| schema:CreativeWork | schema:size | NDE ondersteunt zowel leesbare tekst (rdf:langString) als machineleesbare schema:QuantitativeValue-nodes (met value, valueReference en unitCode/unitText). CN.nl gebruikt uitsluitend een platte xsd:string (0..*). |
+| schema:MediaObject  | contentUrl, thumbnailUrl en license | Bij NDE zijn contentUrl en thumbnailUrl alleen verplicht bij een open licentie. Bij CN.nl zijn contentUrl, thumbnailUrl en license altijd verplicht (1..1) zodra er een MediaObject is. |
+| schema:MediaObject | schema:copyrightHolder | CN.nl voegt schema:copyrightHolder (Person of Organization) toe aan MediaObject; NDE gebruikt op MediaObject alleen copyrightNotice. |
+| schema:DefinedTerm | schema:sameAs | NDE staat meerdere sameAs-URI's per term toe (0..*) om verschillende thesauri te koppelen, en eist sameAs zodra een publieke term bekend is. CN.nl beperkt sameAs overal tot 0..1 en benoemt expliciet vier toegestane thesauri (AAT, CHT, GeoNames, RKDartists). |
+| schema:GeoCoordinates | schema:latitude / schema:longitude | Bij GeoCoordinates eist NDE numerieke datatypes (xsd:double of xsd:decimal); CN.nl staat ook strings toe ("52.379189"). |
+| schema:PostalAddress | schema:addressRegion | Bij PostalAddress zijn bij NDE alle velden optioneel (inclusief streetAddress, postalCode, addressCountry). CN.nl maakt addressRegion (provincie/gebied) verplicht (1..1) zodra PostalAddress wordt gebruikt, en voegt sameAs toe aan PostalAddress. |
 
 ## Datamodel
 
@@ -73,75 +93,75 @@ Afwijkingen van het NDE-applicatieprofiel zijn voorzien van een toelichting. Hie
     rankSpacing: 150
     class:
       hideEmptyMembersBox: true
+      htmlLabels: true
 ---
 classDiagram
 class creativework["CreativeWork"] {
-  alternateName xsd:string 
-  citation xsd:string 
-  copyrightNotice xsd:string
-  creditText xsd:string 
-  datePublished xsd:string 
-  dateCreated xsd:string 
-  description xsd:string 
-  license xsd:string 
-  name xsd:string 
-  publisher xsd:string 
-  sameAs xsd:string
-  sdDatePublished xsd:date 
-  size xsd:string 
-  temporal xsd:string 
-  url xsd:anyURI 
+  alternateName$
+  citation$ 
+  copyrightNotice$
+  creditText$
+  datePublished$
+  dateCreated 
+  description
+  license$
+  name 
+  publisher$ 
+  sameAs
+  sdDatePublished
+  size 
+  temporal$ 
+  url$ 
 }
-creativework --> "0..*" creativework: hasPart (isPartOf)
+creativework --> "0..*" creativework: <u>hasPart (isPartOf)</u>
 
 class dataset["Dataset"] {
-  @id xsd:anyURI
+  @id
 }
-creativework --> "1..1" dataset: isPartOf
+creativework --> "<u>1..1</u>" dataset: isPartOf
 
 class additional["DefinedTerm, URL"] {
-  name xsd:string
-  sameAs xsd:anyURI
+  name
+  sameAs
 }
-creativework --> "0..*" additional: additionalType
+creativework --> "0..*" additional: additionalType, material
 
 class defterm["DefinedTerm"] {
-  name xsd:string
-  sameAs xsd:anyURI
+  name
+  sameAs
 }
-creativework --> "0..*" defterm: genre, about, material, creativeWorkStatus
+creativework --> "0..*" defterm: genre, about, creativeWorkStatus
 
 class place["Place"] {
-  name xsd:string
-  sameAs xsd:anyURI
+  name
+  sameAs
 }
 
 class geocoor["GeoCoordinates"] {
-  latitude xsd:string
-  longitude xsd:string
+  latitude
+  longitude
 }
 
 class postaladdress["PostalAddress"] {
-  addressRegion xsd:string
-  sameAs xsd:anyURI
+  addressRegion
 }
-creativework --> "0..1" place: locationCreated, contentLocation 
+creativework --> "0..*" place: locationCreated, contentLocation 
 place --> "0..1" geocoor: geo
 place --> "0..1" postaladdress: address
 
 class person["Person"]{
-  name xsd:string 
-  sameAs xsd:anyURI 
-  deathDate xsd:string  
-  birthDate xsd:string 
+  name
+  sameAs
+  deathDate
+  birthDate
 }
-creativework --> "0..1" person: creator, contributor, copyrightHolder
+creativework --> "0..*" person: creator, contributor, copyrightHolder
 person --> "0..1" place: birthPlace
 person --> "0..1" place: deathPlace
 
 class organization["Organization"]{
-  name xsd:string 
-  sameAs xsd:anyURI 
+  name
+  sameAs
 }
 
 organization --> place: location
@@ -149,16 +169,16 @@ creativework --> organization: creator, contributor, copyrightHolder
 mediaobject --> "0..1" organization:copyrightHolder
 
 class occupation["Occupation"]{
-  name xsd:string 
-  sameAs xsd:anyURI 
+  name 
+  sameAs
 }
-person --> "0..1" occupation: hasOccupation
+person --> "0..*" occupation: hasOccupation
 
 class mediaobject["MediaObject"] {
-  contentUrl xsd:anyURI
-  thumbnailUrl xsd:anyURI
-  license xsd:string
-  copyrightNotice xsd:string
+  contentUrl$
+  thumbnailUrl$
+  license$
+  copyrightNotice
 }
 creativework --> "0..*" mediaobject: associatedMedia (encodesCreativeWork)
 mediaobject --> "0..1" person:copyrightHolder
@@ -211,7 +231,7 @@ De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klas
 - <b>Datatype:</b> [MediaObject](#MediaObject)
 - <b>Kardinaliteit:</b> 0..* 
 
-#### [schema:alternateName](https://schema.org/alternateName)
+#### [<u>schema:alternateName</u>](https://schema.org/alternateName)
 <i>Optioneel</i><br/>
 <br/><i>Uitbreiding NDE-applicatieprofiel om musea de mogelijkheid te geven om objecten meerdere titels mee te geven zoals toegekende titel of originele titel.</i><br/>
 - <b>Beschrijving:</b> alternatieve titel van het object.
@@ -230,13 +250,13 @@ De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klas
   }
 ```
 
-#### [schema:copyrightNotice](https://schema.org/copyrightNotice) (verplicht voor Rijksmusea)
+#### [<u>schema:copyrightNotice</u>](https://schema.org/copyrightNotice) (verplicht voor Rijksmusea)
 - <b>Beschrijving:</b> Actuele juridische status.
 - <b>Datatype:</b> string
 - <b>Kardinaliteit:</b> 0..1
 - <b>Voorbeeld:</b> Rijksdienst voor het Cultureel Erfgoed
 
-#### [schema:creativeWorkStatus](https://schema.org/creativeWorkStatus) (verplicht voor Rijksmusea)
+#### [<u>schema:creativeWorkStatus</u>](https://schema.org/creativeWorkStatus) (verplicht voor Rijksmusea)
 - <b>Beschrijving:</b> fysieke status van het object, bv. goed, matig of slecht.
 - <b>Datatype:</b> string
 - <b>Kardinaliteit:</b> 0..1
@@ -263,7 +283,7 @@ De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klas
   }
 ```
 
-#### [schema:hasPart](https://schema.org/hasPart) 
+#### [<u>schema:hasPart</u>](https://schema.org/hasPart) 
 <i>Optioneel</i><br/>
 <br/><i>Uitbreiding op het NDE-applicatieprofiel voor ensembles.</i><br/>
 
@@ -278,11 +298,11 @@ De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klas
               "https://data.collectienederland.nl/werk/id/MA.2020.003" ]
 ```
 
-#### [schema:isPartOf](https://schema.org/isPartOf) (verplicht)
+#### [schema:isPartOf](https://schema.org/isPartOf) <span class="afw">(verplicht)</span>
 - <b>Beschrijving:</b> Een dataset is een verzameling van gestructureerde beschrijvingen van objecten en bevat informatie over elk afzonderlijk erfgoedobject
 - <b>Waarde:</b> Zie ook [documentatie van het NDE](https://docs.nde.nl/schema-profile/#CreativeWork-isPartOf)
 - <b>Datatype:</b> URI
-- <b>Kardinaliteit:</b> 1..1
+- <b>Kardinaliteit:</b> <span class="afw">1..1</span>
 - <b>Voorbeeld:</b> 
 ```
 "@type": "CreativeWork",
@@ -292,19 +312,19 @@ De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klas
 #### [schema:material](https://schema.org/material)
 <i>Aanbevolen</i><br/>
 - <b>Beschrijving:</b> materiaal waaruit het object bestaat. Als de DefinedTerm een URI bevat, moet die verwijzen naar één van de volgende thesauri: de CHT of AAT. Zie ook [documentatie van het NDE](https://docs.nde.nl/schema-profile/#CreativeWork-material)
-- <b>Datatype:</b> [DefinedTerm](#DefinedTerm) 
+- <b>Datatype:</b> [DefinedTerm](#DefinedTerm) en [URL](https://schema.org/URL)
 - <b>Kardinaliteit:</b> 0..* 
 - <b>Voorbeeld:</b> 
 ```
   "@type": "CreativeWork",
   "material": {
-    "@type": "DefinedTerm",
+    "@type": ["DefinedTerm", "URL"],
     "name": "metalen",
     "sameAs": "https://data.cultureelerfgoed.nl/term/id/cht/b9fd0887-297b-4bab-bea5-cb288d068816"
   }  
 ```
 
-#### [schema:publisher](https://schema.org/publisher) 
+#### <span class="afw">[schema:publisher](https://schema.org/publisher)</span> 
 <i>Optioneel</i><br/>
 <br/><i>Uitbreiding op het NDE-applicatieprofiel voor museumcollecties die ook boeken, artikelen of andere objecten hebben in de museumcollectie.</i><br/>
 - <b>Beschrijving:</b> uitgever van een boek, tijdschrift of artikel. 
@@ -687,7 +707,7 @@ Geografische coördinaten van een plek. Onderstaande properties zijn verplicht a
 - <b>Kardinaliteit:</b> 1..1
 - <b> Voorbeeld:</b> 52.379189
 ```
-  "@type": "CreativeWork",
+  "@type": "PostalAddress",
   "geo": {
     "@type": "GeoCoordinates",
     "latitude": "52.379189",
@@ -711,7 +731,7 @@ Provincie of gebied waarin de plek zich bevindt.
   "@type": "Place",
   "name": "Amersfoort",
   "address": {
-    "@type": "PostalAdress",
+    "@type": "PostalAddress",
     "addressRegion": "Utrecht",
   } 
 ```
