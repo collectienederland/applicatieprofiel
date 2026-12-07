@@ -67,7 +67,7 @@ Wanneer er gebruikt gemaakt wordt van thesaurustermen dan worden de volgende the
 | schema:CreativeWork | schema:name / schema:additionalType | NDE eist altijd een name (1..*). CN.nl versoepelt dit: name mag ontbreken (0..1) mits additionalType is ingevuld. |
 | schema:CreativeWork | schema:isPartOf | Bij NDE voorwaardelijk verplicht (0..*, verplicht als het object in een dataset zit). Bij CN.nl altijd verplicht en enkelvoudig (1..1). |
 | schema:CreativeWork | schema:copyrightNotice schema:creativeWorkStatus | CN.nl maakt copyrightNotice (juridische status) en creativeWorkStatus (fysieke conditie, bijv. "goed") verplicht voor Rijksmusea. NDE kent deze velden niet op CreativeWork. |
-| schema:CreativeWork | NDE staat voor veel eigenschappen meerdere waarden toe (0..*, zoals bij creator, locationCreated, contentLocation en description). CN.nl beperkt deze vrijwel allemaal tot maximaal één waarde (0..1). |
+| schema:CreativeWork | schema:creator, schema:locationCreated, schema:contentLocation en schema:description | NDE staat voor veel eigenschappen meerdere waarden toe (0..*, zoals bij creator, locationCreated, contentLocation en description). CN.nl beperkt deze vrijwel allemaal tot maximaal één waarde (0..1). |
 | schema:CreativeWork | schema:alternateName | originele/toegekende titel |
 | schema:CreativeWork | schema:isPartOf/schema:hasPart | onderdelen van een ensemble|
 | schema:CreativeWork | schema:publisher | voor boeken/artikelen in museumcollecties |
@@ -93,7 +93,6 @@ Afwijkingen van het NDE-applicatieprofiel zijn voorzien van een toelichting. Hie
     rankSpacing: 150
     class:
       hideEmptyMembersBox: true
-      htmlLabels: true
 ---
 classDiagram
 class creativework["CreativeWork"] {
@@ -113,12 +112,12 @@ class creativework["CreativeWork"] {
   temporal$ 
   url$ 
 }
-creativework --> "0..*" creativework: <u>hasPart (isPartOf)</u>
+creativework --> "0..*" creativework: hasPart (isPartOf)
 
 class dataset["Dataset"] {
   @id
 }
-creativework --> "<u>1..1</u>" dataset: isPartOf
+creativework --> "1..1" dataset: isPartOf
 
 class additional["DefinedTerm, URL"] {
   name
@@ -165,7 +164,7 @@ class organization["Organization"]{
 }
 
 organization --> place: location
-creativework --> organization: creator, contributor, copyrightHolder
+creativework --> "0..*" organization: creator, contributor, copyrightHolder
 mediaobject --> "0..1" organization:copyrightHolder
 
 class occupation["Occupation"]{
@@ -197,7 +196,7 @@ creativework --> "0..*" propval: identifier
 
 De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klasse worden cultuurhistorische objecten omschreven in dit profiel. Zie ook [documentatie van het NDE](https://docs.nde.nl/schema-profile/#CreativeWork).
 
-#### [schema:name](https://schema.org/name) (verplicht)
+#### [schema:name](https://schema.org/name) <ins>(verplicht) (*)</ins>
 <i>Verplicht, als [schema:additionalType](https://schema.org/additionalType) niet aanwezig is. </i>
 - <b>Beschrijving:</b> titel van het object. Zie [documentatie van het NDE](https://docs.nde.nl/schema-profile/#CreativeWork-name)
 - <b>Datatype:</b> string
@@ -210,7 +209,7 @@ De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klas
 }
 ```
 
-#### [schema:additionalType](https://schema.org/additionalType) (verplicht)
+#### [schema:additionalType](https://schema.org/additionalType) <ins>(verplicht) (*)</ins>
 <i>Verplicht, als [schema:name](https://schema.org/name) niet aanwezig is. </i>
 - <b>Beschrijving:</b> Specifiek soort object (bijv. schilderij). Als de DefinedTerm een URI bevat, moet die verwijzen naar één van de volgende thesauri: de CHT of AAT.
 - <b>Datatype:</b> [DefinedTerm](#DefinedTerm) en [URL](https://schema.org/URL)
@@ -231,7 +230,7 @@ De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klas
 - <b>Datatype:</b> [MediaObject](#MediaObject)
 - <b>Kardinaliteit:</b> 0..* 
 
-#### [<u>schema:alternateName</u>](https://schema.org/alternateName)
+#### <ins>[schema:alternateName](https://schema.org/alternateName) (*)</ins>
 <i>Optioneel</i><br/>
 <br/><i>Uitbreiding NDE-applicatieprofiel om musea de mogelijkheid te geven om objecten meerdere titels mee te geven zoals toegekende titel of originele titel.</i><br/>
 - <b>Beschrijving:</b> alternatieve titel van het object.
@@ -250,13 +249,13 @@ De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klas
   }
 ```
 
-#### [<u>schema:copyrightNotice</u>](https://schema.org/copyrightNotice) (verplicht voor Rijksmusea)
+#### <ins>[schema:copyrightNotice](https://schema.org/copyrightNotice) (verplicht voor Rijksmusea) (*)</ins>
 - <b>Beschrijving:</b> Actuele juridische status.
 - <b>Datatype:</b> string
 - <b>Kardinaliteit:</b> 0..1
 - <b>Voorbeeld:</b> Rijksdienst voor het Cultureel Erfgoed
 
-#### [<u>schema:creativeWorkStatus</u>](https://schema.org/creativeWorkStatus) (verplicht voor Rijksmusea)
+#### <ins>[schema:creativeWorkStatus](https://schema.org/creativeWorkStatus) (verplicht voor Rijksmusea) (*)</ins>
 - <b>Beschrijving:</b> fysieke status van het object, bv. goed, matig of slecht.
 - <b>Datatype:</b> string
 - <b>Kardinaliteit:</b> 0..1
@@ -283,12 +282,23 @@ De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klas
   }
 ```
 
-#### [<u>schema:hasPart</u>](https://schema.org/hasPart) 
+#### [schema:isPartOf](https://schema.org/isPartOf) <ins>(verplicht) (*)</ins>
+- <b>Beschrijving:</b> Een dataset is een verzameling van gestructureerde beschrijvingen van objecten en bevat informatie over elk afzonderlijk erfgoedobject
+- <b>Waarde:</b> [Dataset](#Dataset). Zie ook [documentatie van het NDE](https://docs.nde.nl/schema-profile/#CreativeWork-isPartOf)
+- <b>Datatype:</b> URI
+- <b>Kardinaliteit:</b> <span class="afw">1..1</span>
+- <b>Voorbeeld:</b> 
+```
+"@type": "CreativeWork",
+  "isPartOf": "https://linkeddata.cultureelerfgoed.nl/rce/datacatalog/id/dataset/db6193aa-84af-3edf-90fd-074a0a11248d"
+```
+
+#### <ins>[schema:hasPart](https://schema.org/hasPart) / [schema:isPartOf](https://schema.org/isPartOf) (*)</ins>
 <i>Optioneel</i><br/>
 <br/><i>Uitbreiding op het NDE-applicatieprofiel voor ensembles.</i><br/>
 
 - <b>Beschrijving:</b> Onderdelen waaruit het object bestaat.
-- <b>Datatype:</b> URI
+- <b>Datatype:</b> [CreativeWork](#CreativeWork)
 - <b>Kardinaliteit:</b> 0..*
 - <b>Voorbeeld:</b> 
 ```
@@ -296,17 +306,6 @@ De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klas
   "hasPart": [ "https://data.collectienederland.nl/werk/id/MA-2020.001",
               "https://data.collectienederland.nl/werk/id/MA.2020.002",
               "https://data.collectienederland.nl/werk/id/MA.2020.003" ]
-```
-
-#### [schema:isPartOf](https://schema.org/isPartOf) <span class="afw">(verplicht)</span>
-- <b>Beschrijving:</b> Een dataset is een verzameling van gestructureerde beschrijvingen van objecten en bevat informatie over elk afzonderlijk erfgoedobject
-- <b>Waarde:</b> Zie ook [documentatie van het NDE](https://docs.nde.nl/schema-profile/#CreativeWork-isPartOf)
-- <b>Datatype:</b> URI
-- <b>Kardinaliteit:</b> <span class="afw">1..1</span>
-- <b>Voorbeeld:</b> 
-```
-"@type": "CreativeWork",
-  "isPartOf": "https://linkeddata.cultureelerfgoed.nl/rce/datacatalog/id/dataset/db6193aa-84af-3edf-90fd-074a0a11248d"
 ```
 
 #### [schema:material](https://schema.org/material)
@@ -324,7 +323,7 @@ De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klas
   }  
 ```
 
-#### <span class="afw">[schema:publisher](https://schema.org/publisher)</span> 
+#### <ins>[schema:publisher](https://schema.org/publisher) (*)</ins> 
 <i>Optioneel</i><br/>
 <br/><i>Uitbreiding op het NDE-applicatieprofiel voor museumcollecties die ook boeken, artikelen of andere objecten hebben in de museumcollectie.</i><br/>
 - <b>Beschrijving:</b> uitgever van een boek, tijdschrift of artikel. 
@@ -336,7 +335,7 @@ De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klas
   "publisher": "Uitgeverij Noordzon"
 ```
 
-#### [schema:temporal](https://schema.org/temporal)
+#### <ins>[schema:temporal](https://schema.org/temporal) (*)</ins> 
 <i>Optioneel</i><br/>
 <br/><i>Uitbreiding op het NDE-applicatieprofiel, vanwege collecties diegeen datering hebben, maar uit een bepaalde periode komen zoals archeologische opgravingen.</i><br/>
 - <b>Beschrijving:</b> onzekerheidsaanduiding datering als vrije tekst, zoals Ca., Circa of Ongeveer. 
@@ -349,7 +348,7 @@ De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klas
   "temporal": "circa 1665"
 ```
 
-#### [schema:datePublished](https://schema.org/datePublished)
+#### <ins>[schema:datePublished](https://schema.org/datePublished) (*)</ins> 
 <i>Optioneel</i><br/>
 <br/><i>Uitbreiding op het NDE-applicatieprofiel voor museumcollecties die ook boeken, artikelen of andere objecten hebben in de museumcollectie.</i><br/>
 - <b>Beschrijving:</b> datum waarop het object is uitgegeven door de uitgever.
@@ -371,7 +370,7 @@ De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klas
 }
 ```
 
-#### [schema:citation](https://schema.org/citation)
+#### <ins>[schema:citation](https://schema.org/citation) (*)</ins> 
 <i>Optioneel</i><br/> 
 <br/><i>Uitbreiding op het NDE-applicatieprofiel voor verwijzingen naar publicaties of boeken die aan een object gerelateerd zijn.</i><br/>
 - <b>Beschrijving:</b> referentie naar een publicatie of boek.
@@ -382,7 +381,7 @@ De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klas
   "citation": "van den Boorn, G.P.F. and Van Es, M.J. (1989), Recent Acquisitions: II. The Near East. OMROL 69, blz. 13"
 ```
 
-#### [schema:url](https://schema.org/url)
+#### <ins>[schema:url](https://schema.org/url) (*)</ins> 
 <i>Aanbevolen</i><br/> 
 - <b>Beschrijving:</b> CollectieNederland.nl toont de gegevens van een object. Wanneer een bezoeker meer informatie over het object wil bekijken, kan diegene via deze link naar de webpagina van de organisatie gaan. Gebruik bij voorkeur een URI of gebruik een PID als die beschikbaar is.
 - <b>Datatype:</b> URI
@@ -393,7 +392,7 @@ De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klas
   "url": "http://hdl.handle.net/10934/RM0001.COLLECT.250239"
 ```
 
-#### [schema:license](https://schema.org/license)
+#### <ins>[schema:license](https://schema.org/license) (*)</ins> 
 <i>Optioneel</i><br/> 
 <br/><i>Uitbreiding NDE-applicatieprofiel voor het gebruiksrecht van het object.</i><br/>
 - <b>Beschrijving:</b> rechtenstatement van het object zelf (URI). Uitsluitend rechtenstatements van Rightstatements.org.
@@ -409,7 +408,7 @@ De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klas
 <i>Aanbevolen</i><br/>
 - <b>Beschrijving:</b> beschrijving van het object. Zie ook [documentatie van het NDE](https://docs.nde.nl/schema-profile/#CreativeWork-description).
 - <b>Datatype:</b> string
-- <b>Kardinaliteit:</b> 0..1
+- <b>Kardinaliteit:</b> 0..*
 - <b>Voorbeeld:</b>
 ```
   "@type": "CreativeWork",
@@ -429,7 +428,7 @@ De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klas
            diepte 4 cm"
 ```
 
-#### [schema:creditText](https://schema.org/creditText)
+#### <ins>[schema:creditText](https://schema.org/creditText) (*)</ins> 
 <i>Optioneel</i><br/> 
 <br/><i>Uitbreiding NDE-applicatieprofiel voor generieke attributie-/credittekst. Let op: voor het specifieke geval eigendomsgeschiedenis is dit veld juist afgeraden (te weinig gestructureerd) — hier gaat het om een breder, algemeen gebruik.</i><br/>
 - <b>Beschrijving:</b> geassocieerde persoon of organisatie die is gerelateerd  aan het object.
@@ -460,7 +459,7 @@ De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klas
 <i>Optioneel</i><br/> 
 - <b>Beschrijving</b>: persoon die een bijdrage heeft geleverd aan een werk maar niet de vervaardiger van het object is. Dat kan een persoon of organisatie zijn. Zie ook [documentatie van het NDE](https://docs.nde.nl/schema-profile/#CreativeWork-contributor).
 - <b>Datatype:</b> [Person](#Person) of [Organization](#Organization).
-- <b>Kardinaliteit:</b> 0..1
+- <b>Kardinaliteit:</b> 0..*
 
 #### [schema:identifier](https://schema.org/identifier)
 <i>Aanbevolen</i>
@@ -481,7 +480,7 @@ De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klas
 <i>Aanbevolen</i>
 - <b> Beschrijving:</b> plaats van vervaardiging of productie. Zie ook [documentatie van het NDE](https://docs.nde.nl/schema-profile/#CreativeWork-locationCreated).
 - <b>Datatype:</b> [Place](#Place)
-- <b>Kardinaliteit:</b> 0..1
+- <b>Kardinaliteit:</b> 0..*
 
 #### [schema:dateCreated](https://schema.org/dateCreated)
 <i>Aanbevolen</i><br/> 
@@ -490,7 +489,6 @@ De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klas
 - <b>Kardinaliteit:</b> 0..1
 - <b>Voorbeeld:</b>
 ```
-
   "@type": "CreativeWork",
   "dateCreated": "1955-06-21"
 ```
@@ -582,7 +580,7 @@ De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klas
 <i>Optioneel</i><br/> 
 - <b>Beschrijving:</b> Rol van de vervaardiger. Aanbevolen thesauri: CHT of AAT. Zie ook [documentatie van het NDE](https://docs.nde.nl/schema-profile/#Person-hasOccupation).
 - <b>Datatype:</b> [Occupation](#Occupation). 
-- <b>Kardinaliteit:</b> 0..1
+- <b>Kardinaliteit:</b> 0..*
 - <b>Voorbeeld:</b>
 ```
   "@type": "Person",
@@ -594,7 +592,7 @@ De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klas
 ```
 <hr/>
 
-### [Organisation](https://schema.org/Organization)
+### [Organization](https://schema.org/Organization)
 
  Zie ook [documentatie van het NDE](https://docs.nde.nl/schema-profile/#Organization).
 
@@ -608,13 +606,13 @@ De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klas
 <i>Optioneel</i><br/> 
 - <b>Beschrijving:</b> relatie naar een thesaurusterm. Aanbevolen thesauri: RKD artist, CHT, AAT, Geonames. Zie ook [documentatie van het NDE](https://docs.nde.nl/schema-profile/#CreativeWork-sameAs).
 - <b>Datatype:</b> URI
-- <b>Kardinaliteit:</b> 0..1
+- <b>Kardinaliteit:</b> 0..*
 
 #### [schema:location](https://schema.org/location)
 <i>Optioneel</i><br/> 
 - <b>Beschrijving:</b> relatie naar een thesaurusterm. Aanbevolen thesauri: RKD artist, CHT, AAT, Geonames. Zie ook [documentatie van het NDE](https://docs.nde.nl/schema-profile/#Organization-location).
 - <b>Datatype:</b> [Place](#Place)
-- <b>Kardinaliteit:</b> 0..1
+- <b>Kardinaliteit:</b> 0..*
 
 <hr/>
 
@@ -622,33 +620,32 @@ De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klas
 Zie ook [documentatie van het NDE](https://docs.nde.nl/schema-profile/#MediaObject).
 
 #### [schema:contentUrl](https://schema.org/contentUrl)
-<i>Verplicht bij MediaObject</i><br/> 
+<i><ins>Verplicht bij MediaObject (*)</ins> </i><br/> 
 - <b>Beschrijving:</b>  Directe URI naar het mediabestand, verplicht als geldige URI. <https://docs.nde.nl/schema-profile/#MediaObject-contentUrl>
 - <b>Datatype:</b>  URI 
 - <b>Kardinaliteit:</b> 1..1
 
 #### [schema:thumbnailUrl](https://schema.org/thumbnailUrl)
-<i>Verplicht bij MediaObject</i><br/> 
+<i><ins>Verplicht bij MediaObject (*)</ins> </i><br/> 
 - <b>Beschrijving:</b>  Directe URI naar de thumbnail, verplicht als geldige URI. <https://docs.nde.nl/schema-profile/#MediaObject-thumbnailUrl>
 - <b>Datatype:</b>  URI 
 - <b>Kardinaliteit:</b> 1..1
 
 #### [schema:license](https://schema.org/license)
-<i>Verplicht bij MediaObject</i><br/> 
+<i><ins>Verplicht bij MediaObject (*)</ins> </i><br/> 
 - <b>Beschrijving:</b>  Rechtenstatement van de afbeelding volgens CreativeCommons.org (als bronhouder rechthebbende is) of Rightstatements.org (als bronhouder <b>niet</b> de rechthebbende is), verplicht als URI.
 - <b>Datatype:</b>  URI 
 - <b>Kardinaliteit:</b> 1..1
 
-#### [schema:copyrightHolder](https://schema.org/copyrightHolder)
+#### <ins>[schema:copyrightHolder](https://schema.org/copyrightHolder) (*)</ins>
 <i>Optioneel</i><br/> 
 <br/><i>Uitbreiding NDE-applicatieprofiel voor informatie over persoon of organisatie van rechthebbende.</i><br/>
 - <b>Beschrijving:</b>  Rechthebbende van het mediaobject.
-- <b>Datatype:</b>  [Person](#person).
+- <b>Datatype:</b>  [Person](#person) of [Organization](#organization).
 - <b>Kardinaliteit:</b> 0..1
 
 #### [schema:copyrightNotice](https://schema.org/copyrightNotice)
 <i>Optioneel</i><br/> 
-<br/><i>Uitbreiding NDE-applicatieprofiel voor informatie over actuele rechtenstatus.</i><br/>
 - <b>Beschrijving:</b>  Rechtenstatement van de afbeelding, als tekst beschreven.
 - <b>Datatype:</b>  string
 - <b>Kardinaliteit:</b> 0..1
@@ -695,7 +692,6 @@ Geografische coördinaten van een plek. Onderstaande properties zijn verplicht a
 
 #### [schema:latitude](https://schema.org/latitude)
 <i>Verplicht bij GeoCoordinates</i><br/> 
-<br/><i>Uitbreiding NDE-applicatieprofiel voor locatiegegevens.</i><br/>
 - <b>Beschrijving:</b> Breedtegraad van de vindplaats of locatie van vervaardiging. Zie ook [documentatie van het NDE](https://docs.nde.nl/schema-profile/#GeoCoordinates-latitude).
 - <b>Datatype:</b>  string of nummer
 - <b>Kardinaliteit:</b> 1..1
@@ -703,7 +699,7 @@ Geografische coördinaten van een plek. Onderstaande properties zijn verplicht a
 #### [schema:longitude](https://schema.org/longitude)
 <i>Verplicht bij GeoCoordinates</i><br/> 
 - <b>Beschrijving:</b> Lengtegraad van de vindplaats of vervaardiging. Zie ook [documentatie van het NDE](https://docs.nde.nl/schema-profile/#GeoCoordinates-longitude).
-- <b>Datatype:</b>  string of nummer
+- <b>Datatype:</b>  string of nummer 
 - <b>Kardinaliteit:</b> 1..1
 - <b> Voorbeeld:</b> 52.379189
 ```
@@ -721,7 +717,7 @@ Geografische coördinaten van een plek. Onderstaande properties zijn verplicht a
 Provincie of gebied waarin de plek zich bevindt. 
 
 #### [schema:addressRegion](https://schema.org/name)
-<i>Verplicht bij PostalAddress</i><br/>
+<i><ins>Verplicht bij PostalAddress (*)</ins></i><br/>
 - <b>Beschrijving:</b> Naam van het gebied of provincie. 
 - <b>Datatype:</b>  string
 - <b>Kardinaliteit:</b> 1..1
@@ -736,11 +732,6 @@ Provincie of gebied waarin de plek zich bevindt.
   } 
 ```
 
-#### [schema:sameAs](https://schema.org/sameAs)
-<i>Optioneel</i><br/> 
-- <b>Beschrijving:</b> Relatie naar een thesaurusterm. Aanbevolen thesauri: Geonames. Zie ook [documentatie van het NDE](https://docs.nde.nl/schema-profile/#reference-terms).
-- <b>Datatype:</b>  URI
-- <b>Kardinaliteit:</b> 0..1
 <hr/>
 
 ### [Occupation](https://schema.org/Occupation)
