@@ -65,25 +65,22 @@ Wanneer er gebruikt gemaakt wordt van thesaurustermen dan worden de volgende the
 | *Klasse* | *Veld* | *Scope* | *Toelichting* |
 |----|----|----|----|
 | schema:CreativeWork | schema:alternateName | Tekst |  originele/toegekende titel |
-
 | schema:CreativeWork | schema:creativeWorkStatus | Tekst | CN.nl maakt creativeWorkStatus (fysieke conditie, bijv. "goed") verplicht voor Rijksmusea. NDE kent deze velden niet op CreativeWork. |
 | schema:CreativeWork | schema:copyrightNotice | Tekst | CN.nl maakt copyrightNotice (juridische status) verplicht voor Rijksmusea. NDE kent deze velden niet op CreativeWork. |
 | schema:CreativeWork | schema:datePublished | schema:Date | voor boeken/artikelen in museumcollecties |
 | schema:CreativeWork | schema:isPartOf | schema:Dataset | Bij NDE voorwaardelijk verplicht (0..*, verplicht als het object in een dataset zit). Bij CN.nl altijd verplicht en enkelvoudig (1..1). |
 | schema:CreativeWork | schema:isPartOf/schema:hasPart | schema:CreativeWork |  onderdelen van een ensemble |
 | schema:CreativeWork | schema:name | schema:CreativeWork | NDE eist altijd een name (1..*). CN.nl versoepelt dit: name mag ontbreken (0..1) mits additionalType is ingevuld. |
-
-
 | schema:CreativeWork | schema:publisher | Tekst | Uitgever voor boeken/artikelen in museumcollecties |
 | schema:CreativeWork | schema:size | Tekst | NDE ondersteunt zowel leesbare tekst (rdf:langString) als machineleesbare schema:QuantitativeValue-nodes (met value, valueReference en unitCode/unitText). CN.nl gebruikt uitsluitend een platte xsd:string (0..*). |
 | schema:CreativeWork | schema:temporal | Tekst | NDE hanteert strikte ISO 8601-formaten (inclusief negatieve jaren voor v.Chr. en >4 cijfers) en edtf:EDTF voor onzekere/benaderde datums. CN.nl staat voor onzekerheid vrije tekst toe via schema:temporal en beperkt dateCreated tot standaard ISO-datums. |
 |----|----|----|----|
 | schema:MediaObject  | schema:contentUrl | URL | Bij NDE is contentUrlalleen verplicht bij een open licentie. Bij CN.nl is contentUrl altijd verplicht (1..1) zodra er een MediaObject is. |
 | schema:MediaObject | schema:copyrightHolder | schema:Person / schema:Organization | CN.nl voegt schema:copyrightHolder (Person of Organization) toe aan MediaObject; NDE gebruikt op MediaObject alleen copyrightNotice. |
-| schema:MediaObject  | schema:thumbnailUrl | URL | Bij NDE is thumbnailUrl alleen verplicht bij een open licentie. Bij CN.nl is thumbnailUrl altijd verplicht (1..1) zodra er een MediaObject is. |
 | schema:MediaObject  | schema:license | URL | MediaObjecten op CN.nl moeten een licentie van creativecommons.org hebben. Bij het NDE AP is dat een SHOULD. |
+| schema:MediaObject  | schema:thumbnailUrl | URL | Bij NDE is thumbnailUrl alleen verplicht bij een open licentie. Bij CN.nl is thumbnailUrl altijd verplicht (1..1) zodra er een MediaObject is. |
 |----|----|----|----|
-| schema:DefinedTerm | schema:sameAs | URL | NDE staat meerdere sameAs-URI's per term toe (0..*) om verschillende thesauri te koppelen, en eist sameAs zodra een publieke term bekend is. CN.nl beperkt sameAs overal tot 0..1 en benoemt expliciet vier toegestane thesauri (AAT, CHT, GeoNames, RKDartists). |
+| schema:DefinedTerm | schema:sameAs | URL | NDE staat meerdere sameAs-URI's per term toe (0..*) om verschillende thesauri te koppelen, en eist sameAs zodra een publieke term bekend is. CN.nl beperkt sameAs tot expliciet vier toegestane thesauri (AAT, CHT, GeoNames, RKDartists). |
 |----|----|----|----|
 | schema:GeoCoordinates | Tekst / Nummer | schema:latitude / schema:longitude | Bij GeoCoordinates eist NDE numerieke datatypes (xsd:double of xsd:decimal); CN.nl staat ook strings toe ("52.379189"). |
 |----|----|----|----|
