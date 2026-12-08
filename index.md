@@ -7,7 +7,7 @@ In deze documentatie wordt het applicatieprofiel beschreven voor CollectieNederl
 
 Op enkele punten wijkt het applicatieprofiel voor CollectieNederland.nl af van het NDE-applicatieprofiel. Het gaat hier altijd om versoepelingen en aanvullingen ten op zichte van het NDE-applicatieprofiel, nooit om striktere eisen. Deze punten zijn toegelicht in het <a href="#datamodel">datamodel</a>.
 
-De velden die minimaal nodig zijn om data aan te delen aan CollectieNederland.nl staan beschreven onder <a href="#minimale-publicatievoorwaarden">Minimale Publicatievoorwaarden</a>. De thesauri die CollectieNederland.nl aanhoudt zijn terug te vinden onder <a href="#thesauri-gebruik">Thesauri-gebruik</a>.
+De velden die minimaal nodig zijn om data aan te delen aan CollectieNederland.nl staan beschreven onder <a href="#minimale-publicatievoorwaarden">Minimale Publicatievoorwaarden</a>. De thesauri die CollectieNederland.nl aanhoudt zijn terug te vinden onder <a href="#thesauri-gebruik">Thesauri-gebruik</a>. Een overzicht van de uitbreidingen ten opzichte van het SCHEMA-AP-NDE zijn te vinden onder <a href="#uitbreidingen-schema-ap-nde">Uitbreidingen SCHEMA-AP-NDE</a>.
 
 ### Definities
 
@@ -60,25 +60,35 @@ In de onderstaande tabel staat een overzicht van de verplichte velden voor publi
 
 Wanneer er gebruikt gemaakt wordt van thesaurustermen dan worden de volgende thesauri aangenomen, afhankelijk van metadata veld: Art & Architecture Thesaurus (AAT), Cultuurhistorische Thesaurus (CHT), GeoNames en RKDartists. Al deze thesauri zijn te raadplegen via het [Termennetwerk](https://termennetwerk.netwerkdigitaalerfgoed.nl/nl). Bekijk hier een omschrijving van thesaurustermen in het NDE-applicatieprofiel: [NDE-applicatieprofiel](https://docs.nde.nl/schema-profile/#reference-terms).
 
-## Uitbreidingen ten opzichte van het NDE AP
+## Uitbreidingen SCHEMA-AP-NDE
 
-| *Klasse* | *Veld* | *Toelichting* |
-|----|----|----|
-| schema:CreativeWork | schema:name / schema:additionalType | NDE eist altijd een name (1..*). CN.nl versoepelt dit: name mag ontbreken (0..1) mits additionalType is ingevuld. |
-| schema:CreativeWork | schema:isPartOf | Bij NDE voorwaardelijk verplicht (0..*, verplicht als het object in een dataset zit). Bij CN.nl altijd verplicht en enkelvoudig (1..1). |
-| schema:CreativeWork | schema:copyrightNotice schema:creativeWorkStatus | CN.nl maakt copyrightNotice (juridische status) en creativeWorkStatus (fysieke conditie, bijv. "goed") verplicht voor Rijksmusea. NDE kent deze velden niet op CreativeWork. |
-| schema:CreativeWork | schema:creator, schema:locationCreated, schema:contentLocation en schema:description | NDE staat voor veel eigenschappen meerdere waarden toe (0..*, zoals bij creator, locationCreated, contentLocation en description). CN.nl beperkt deze vrijwel allemaal tot maximaal één waarde (0..1). |
-| schema:CreativeWork | schema:alternateName | originele/toegekende titel |
-| schema:CreativeWork | schema:isPartOf/schema:hasPart | onderdelen van een ensemble|
-| schema:CreativeWork | schema:publisher | voor boeken/artikelen in museumcollecties |
-| schema:CreativeWork | schema:datePublished | voor boeken/artikelen in museumcollecties |
-| schema:CreativeWork | schema:temporal | NDE hanteert strikte ISO 8601-formaten (inclusief negatieve jaren voor v.Chr. en >4 cijfers) en edtf:EDTF voor onzekere/benaderde datums. CN.nl staat voor onzekerheid vrije tekst toe via schema:temporal en beperkt dateCreated tot standaard ISO-datums. |
-| schema:CreativeWork | schema:size | NDE ondersteunt zowel leesbare tekst (rdf:langString) als machineleesbare schema:QuantitativeValue-nodes (met value, valueReference en unitCode/unitText). CN.nl gebruikt uitsluitend een platte xsd:string (0..*). |
-| schema:MediaObject  | contentUrl, thumbnailUrl en license | Bij NDE zijn contentUrl en thumbnailUrl alleen verplicht bij een open licentie. Bij CN.nl zijn contentUrl, thumbnailUrl en license altijd verplicht (1..1) zodra er een MediaObject is. |
-| schema:MediaObject | schema:copyrightHolder | CN.nl voegt schema:copyrightHolder (Person of Organization) toe aan MediaObject; NDE gebruikt op MediaObject alleen copyrightNotice. |
-| schema:DefinedTerm | schema:sameAs | NDE staat meerdere sameAs-URI's per term toe (0..*) om verschillende thesauri te koppelen, en eist sameAs zodra een publieke term bekend is. CN.nl beperkt sameAs overal tot 0..1 en benoemt expliciet vier toegestane thesauri (AAT, CHT, GeoNames, RKDartists). |
-| schema:GeoCoordinates | schema:latitude / schema:longitude | Bij GeoCoordinates eist NDE numerieke datatypes (xsd:double of xsd:decimal); CN.nl staat ook strings toe ("52.379189"). |
-| schema:PostalAddress | schema:addressRegion | Bij PostalAddress zijn bij NDE alle velden optioneel (inclusief streetAddress, postalCode, addressCountry). CN.nl maakt addressRegion (provincie/gebied) verplicht (1..1) zodra PostalAddress wordt gebruikt, en voegt sameAs toe aan PostalAddress. |
+| *Klasse* | *Veld* | *Scope* | *Toelichting* |
+|----|----|----|----|
+| schema:CreativeWork | schema:alternateName | Tekst |  originele/toegekende titel |
+
+| schema:CreativeWork | schema:creativeWorkStatus | Tekst | CN.nl maakt creativeWorkStatus (fysieke conditie, bijv. "goed") verplicht voor Rijksmusea. NDE kent deze velden niet op CreativeWork. |
+| schema:CreativeWork | schema:copyrightNotice | Tekst | CN.nl maakt copyrightNotice (juridische status) verplicht voor Rijksmusea. NDE kent deze velden niet op CreativeWork. |
+| schema:CreativeWork | schema:datePublished | schema:Date | voor boeken/artikelen in museumcollecties |
+| schema:CreativeWork | schema:isPartOf | schema:Dataset | Bij NDE voorwaardelijk verplicht (0..*, verplicht als het object in een dataset zit). Bij CN.nl altijd verplicht en enkelvoudig (1..1). |
+| schema:CreativeWork | schema:isPartOf/schema:hasPart | schema:CreativeWork |  onderdelen van een ensemble |
+| schema:CreativeWork | schema:name | schema:CreativeWork | NDE eist altijd een name (1..*). CN.nl versoepelt dit: name mag ontbreken (0..1) mits additionalType is ingevuld. |
+
+
+| schema:CreativeWork | schema:publisher | Tekst | Uitgever voor boeken/artikelen in museumcollecties |
+| schema:CreativeWork | schema:size | Tekst | NDE ondersteunt zowel leesbare tekst (rdf:langString) als machineleesbare schema:QuantitativeValue-nodes (met value, valueReference en unitCode/unitText). CN.nl gebruikt uitsluitend een platte xsd:string (0..*). |
+| schema:CreativeWork | schema:temporal | Tekst | NDE hanteert strikte ISO 8601-formaten (inclusief negatieve jaren voor v.Chr. en >4 cijfers) en edtf:EDTF voor onzekere/benaderde datums. CN.nl staat voor onzekerheid vrije tekst toe via schema:temporal en beperkt dateCreated tot standaard ISO-datums. |
+|----|----|----|----|
+| schema:MediaObject  | schema:contentUrl | URL | Bij NDE is contentUrlalleen verplicht bij een open licentie. Bij CN.nl is contentUrl altijd verplicht (1..1) zodra er een MediaObject is. |
+| schema:MediaObject | schema:copyrightHolder | schema:Person / schema:Organization | CN.nl voegt schema:copyrightHolder (Person of Organization) toe aan MediaObject; NDE gebruikt op MediaObject alleen copyrightNotice. |
+| schema:MediaObject  | schema:thumbnailUrl | URL | Bij NDE is thumbnailUrl alleen verplicht bij een open licentie. Bij CN.nl is thumbnailUrl altijd verplicht (1..1) zodra er een MediaObject is. |
+| schema:MediaObject  | schema:license | URL | MediaObjecten op CN.nl moeten een licentie van creativecommons.org hebben. Bij het NDE AP is dat een SHOULD. |
+|----|----|----|----|
+| schema:DefinedTerm | schema:sameAs | URL | NDE staat meerdere sameAs-URI's per term toe (0..*) om verschillende thesauri te koppelen, en eist sameAs zodra een publieke term bekend is. CN.nl beperkt sameAs overal tot 0..1 en benoemt expliciet vier toegestane thesauri (AAT, CHT, GeoNames, RKDartists). |
+|----|----|----|----|
+| schema:GeoCoordinates | Tekst / Nummer | schema:latitude / schema:longitude | Bij GeoCoordinates eist NDE numerieke datatypes (xsd:double of xsd:decimal); CN.nl staat ook strings toe ("52.379189"). |
+|----|----|----|----|
+| schema:PostalAddress | schema:addressRegion | Tekst | Bij PostalAddress zijn bij NDE alle velden optioneel (inclusief streetAddress, postalCode, addressCountry). CN.nl maakt addressRegion (provincie/gebied) verplicht (1..*) zodra PostalAddress wordt gebruikt, en voegt sameAs toe aan PostalAddress. |
+|----|----|----|----|
 
 ## Datamodel
 
@@ -530,7 +540,7 @@ De centrale klasse in het CollectieNederland.nl-applicatieprofiel. Met deze klas
 <i>Optioneel</i><br/> 
 - <b>Beschrijving:</b> relatie naar een thesaurusterm. Aanbevolen thesauri: RKD artist, CHT, AAT, Geonames. Zie ook [documentatie van het NDE](https://docs.nde.nl/schema-profile/#CreativeWork-sameAs).
 - <b>Datatype:</b> URI
-- <b>Kardinaliteit:</b> 0..1
+- <b>Kardinaliteit:</b> 0..*
 - <b> Voorbeeld:</b>
 ```
   "@type": "Person",
@@ -665,7 +675,7 @@ Zie ook [documentatie van het NDE](https://docs.nde.nl/schema-profile/Place).
 <br/><i>Uitbreiding NDE-applicatieprofiel voor termen</i><br/>
 - <b>Beschrijving:</b> Relatie naar een thesaurusterm. Aanbevolen thesauri: Geonames. Zie ook [documentatie van het NDE](https://docs.nde.nl/schema-profile/#reference-terms).
 - <b>Datatype:</b>  URI
-- <b>Kardinaliteit:</b> 0..1
+- <b>Kardinaliteit:</b> 0..*
 - <b>Voorbeeld:</b>:
 ```
   "@type": "Place",
@@ -720,7 +730,7 @@ Provincie of gebied waarin de plek zich bevindt.
 <i><ins>Verplicht bij PostalAddress (*)</ins></i><br/>
 - <b>Beschrijving:</b> Naam van het gebied of provincie. 
 - <b>Datatype:</b>  string
-- <b>Kardinaliteit:</b> 1..1
+- <b>Kardinaliteit:</b> 1..*
 - <b>Voorbeeld:</b>
 
 ```
@@ -749,7 +759,7 @@ De rol van de vervaardiger van het object, bv. ‘schilder’. Zie ook [document
 <i>Optioneel</i><br/> 
 - <b>Beschrijving:</b> Relatie naar een thesaurusterm. 
 - <b>Datatype:</b>  URI
-- <b>Kardinaliteit:</b> 0..1
+- <b>Kardinaliteit:</b> 0..*
 - <b>Voorbeeld:</b> 
 
 ```
@@ -796,7 +806,7 @@ Zie ook [documentatie van het NDE](https://docs.nde.nl/schema-profile/#reference
 <i>Optioneel</i><br/> 
 - <b>Beschrijving:</b> Relatie naar een thesaurusterm. 
 - <b>Datatype:</b>  URI
-- <b>Kardinaliteit:</b> 0..1
+- <b>Kardinaliteit:</b> 0..*
 
 ```
   "@type": "DefinedTerm"
