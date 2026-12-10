@@ -1,4 +1,4 @@
-# NDE-AP Extensie CollectieNederland.nl
+# NDE-SCHEMA-AP Extensie CollectieNederland.nl
 Versie: 1.1.1 (2026.12)
 
 ## Inleiding
