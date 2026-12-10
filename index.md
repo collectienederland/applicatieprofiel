@@ -64,27 +64,27 @@ Wanneer er gebruikt gemaakt wordt van thesaurustermen dan worden de volgende the
 
 | *Klasse* | *Veld* | *Scope* | *Toelichting* |
 |----|----|----|----|
-| schema:CreativeWork | schema:alternateName | Tekst |  originele/toegekende titel |
-| schema:CreativeWork | schema:creativeWorkStatus | Tekst | CN.nl maakt creativeWorkStatus (fysieke conditie, bijv. "goed") verplicht voor Rijksmusea. NDE kent deze velden niet op CreativeWork. |
-| schema:CreativeWork | schema:copyrightNotice | Tekst | CN.nl maakt copyrightNotice (juridische status) verplicht voor Rijksmusea. NDE kent deze velden niet op CreativeWork. |
-| schema:CreativeWork | schema:datePublished | schema:Date | voor boeken/artikelen in museumcollecties |
-| schema:CreativeWork | schema:isPartOf | schema:Dataset | Bij NDE voorwaardelijk verplicht (0..*, verplicht als het object in een dataset zit). Bij CN.nl altijd verplicht en enkelvoudig (1..1). |
-| schema:CreativeWork | schema:isPartOf/schema:hasPart | schema:CreativeWork |  onderdelen van een ensemble |
-| schema:CreativeWork | schema:name | schema:CreativeWork | NDE eist altijd een name (1..*). CN.nl versoepelt dit: name mag ontbreken (0..1) mits additionalType is ingevuld. |
-| schema:CreativeWork | schema:publisher | Tekst | Uitgever voor boeken/artikelen in museumcollecties |
-| schema:CreativeWork | schema:size | Tekst | NDE ondersteunt zowel leesbare tekst (rdf:langString) als machineleesbare schema:QuantitativeValue-nodes (met value, valueReference en unitCode/unitText). CN.nl gebruikt uitsluitend een platte xsd:string (0..*). |
-| schema:CreativeWork | schema:temporal | Tekst | NDE hanteert strikte ISO 8601-formaten (inclusief negatieve jaren voor v.Chr. en >4 cijfers) en edtf:EDTF voor onzekere/benaderde datums. CN.nl staat voor onzekerheid vrije tekst toe via schema:temporal en beperkt dateCreated tot standaard ISO-datums. |
+| schema:CreativeWork | schema:alternateName | Tekst | Uitbreiding op NDE-AP. Alternatieve titel waaronder het object bekend is. |
+| schema:CreativeWork | schema:creativeWorkStatus | Tekst | Verplicht voor Rijksmusea volgens de Erfgoedwet. Niet opgenomen in NDE-AP. |
+| schema:CreativeWork | schema:copyrightNotice | Tekst | Verplicht voor Rijksmusea volgens de Erfgoedwet. Niet opgenomen in NDE-AP. |
+| schema:CreativeWork | schema:datePublished | schema:Date | Uitbreiding op NDE-AP.  Publicatiedatum van boeken en tijdschriften.|
+| schema:CreativeWork | schema:isPartOf | schema:Dataset | Verplicht en enkelvoudig (1..1) in CNNL-AP. In NDE-AP voorwaardelijke verplichting (0..*, verplicht als het object in een dataset zit). |
+| schema:CreativeWork | schema:isPartOf/schema:hasPart | schema:CreativeWork | Uitbreiding op NDE-APP. Let op, gaat alleen om ensemble van objecten. |
+| schema:CreativeWork | schema:name | schema:CreativeWork | Versoepeling op NDE-AP. Verplicht in CNNL-AP (1..*) mits dschema:additionalType is ingevuld.. NDE eist altijd een schema:name (1..*).|
+| schema:CreativeWork | schema:publisher | Tekst | Uitbreiding NDE-AP. CNNL-AP gebruikt schema:publisher voor uitgever van het object (boek of artikel). |
+| schema:CreativeWork | schema:size | Tekst | CNNL-AP gebruikt uitsluitend een platte string xsd:string (0…*). NDE-AP ondersteunt zowel leesbare tekst (rdf:langString) als machineleesbare schema:QuantitativeValue-nodes (met value, valueReference en unitCode/unitText).|
+| schema:CreativeWork | schema:temporal | Tekst | Versoepeling door het toestaan van vrije tekst. NDE-AP hanteert strikte ISO 8601-formaten (inclusief negatieve jaren voor v.Chr. en >4 cijfers) en edtf:EDTF voor onzekere/benaderde datums.  |
 |----|----|----|----|
-| schema:MediaObject  | schema:contentUrl | URL | Bij NDE is contentUrlalleen verplicht bij een open licentie. Bij CN.nl is contentUrl altijd verplicht (1..1) zodra er een MediaObject is. |
-| schema:MediaObject | schema:copyrightHolder | schema:Person / schema:Organization | CN.nl voegt schema:copyrightHolder (Person of Organization) toe aan MediaObject; NDE gebruikt op MediaObject alleen copyrightNotice. |
-| schema:MediaObject  | schema:license | URL | MediaObjecten op CN.nl moeten een licentie van creativecommons.org hebben. Bij het NDE AP is dat een SHOULD. |
-| schema:MediaObject  | schema:thumbnailUrl | URL | Bij NDE is thumbnailUrl alleen verplicht bij een open licentie. Bij CN.nl is thumbnailUrl altijd verplicht (1..1) zodra er een MediaObject is. |
+| schema:MediaObject  | schema:contentUrl | URL | Verplicht als er een MediaObject is (1..1). In NDE-AP alleen verplicht bij open licentie.  |
+| schema:MediaObject | schema:copyrightHolder | schema:Person / schema:Organization | Uitbreiding op NDE-AP. NDE gebruikt op MediaObject alleen copyrightNotice. |
+| schema:MediaObject  | schema:license | URL | Verplicht een licentie van creativecommons.org hebben. NDE-AP geeft alleen een aanbeveling. |
+| schema:MediaObject  | schema:thumbnailUrl | URL | Verplicht bij MediaObject (1..1). Bij NDE is thumbnailUrl alleen verplicht bij een open licentie. |
 |----|----|----|----|
-| schema:DefinedTerm | schema:sameAs | URL | NDE staat meerdere sameAs-URI's per term toe (0..*) om verschillende thesauri te koppelen, en eist sameAs zodra een publieke term bekend is. CN.nl beperkt sameAs tot expliciet vier toegestane thesauri (AAT, CHT, GeoNames, RKDartists). |
+| schema:DefinedTerm | schema:sameAs | URL | CNNL-AP beperkt sameAs tot expliciet vier toegestane thesauri (AAT, CHT, GeoNames, RKDartists). NDE-AP staat meerdere sameAs-URI's per term toe (0..*) om verschillende thesauri te koppelen, en eist sameAs zodra een publieke term bekend is. |
 |----|----|----|----|
-| schema:GeoCoordinates | Tekst / Nummer | schema:latitude / schema:longitude | Bij GeoCoordinates eist NDE numerieke datatypes (xsd:double of xsd:decimal); CN.nl staat ook strings toe ("52.379189"). |
+| schema:GeoCoordinates | Tekst / Nummer | schema:latitude / schema:longitude | Versoepeling waarbij CNNL-AP ook strings toe staat ("52.379189"). NDE-AP eist bij GeoCoordinates eist numerieke datatypes (xsd:double of xsd:decimal). |
 |----|----|----|----|
-| schema:PostalAddress | schema:addressRegion | Tekst | Bij PostalAddress zijn bij NDE alle velden optioneel (inclusief streetAddress, postalCode, addressCountry). CN.nl maakt addressRegion (provincie/gebied) verplicht (1..*) zodra PostalAddress wordt gebruikt, en voegt sameAs toe aan PostalAddress. |
+| schema:PostalAddress | schema:addressRegion | Tekst | Verplicht als PostalAdress wordt gebruikt om addressRegion (provincie/gebied) toe te voegen (1..*), en voegt sameAs toe aan PostalAddress. In NDE-AP zijn alle PostalAddress velden optioneel (inclusief streetAddress, postalCode, addressCountry). |
 |----|----|----|----|
 
 ## Datamodel
